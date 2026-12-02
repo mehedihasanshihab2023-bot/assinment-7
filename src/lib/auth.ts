@@ -31,7 +31,11 @@ const mongoClient =
   globalForMongo.__bazarDorMongoClient ??
   new MongoClient(mongoURI, {
     serverSelectionTimeoutMS: 10_000,
-    maxPoolSize: 10,
+    // Serverless: many short-lived instances share one Atlas cluster, so keep
+    // each instance's pool tiny to avoid exhausting the cluster connection cap.
+    maxPoolSize: 1,
+    minPoolSize: 0,
+    maxIdleTimeMS: 30_000,
   });
 
 globalForMongo.__bazarDorMongoClient = mongoClient;
