@@ -40,25 +40,25 @@ const mongoDb = mongoClient.db(
   process.env.BETTER_AUTH_MONGODB_DB || "bazardor"
 );
 
-/** On Vercel, prefer the deployment URL over any stale localhost value. */
+/**
+ * Resolve the public URL used for OAuth callbacks.
+ * An explicit https BETTER_AUTH_URL always wins, so the value configured for
+ * the deployment is used verbatim. Otherwise fall back to the Vercel-provided
+ * deployment URL, and finally to localhost in development.
+ */
 function resolveBaseURL(): string {
+  const explicit = process.env.BETTER_AUTH_URL?.replace(/\/$/, "");
   const vercelURL = process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
       : undefined;
 
-  if (process.env.VERCEL) {
-    return (vercelURL || process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(
-      /\/$/,
-      ""
-    );
+  if (explicit?.startsWith("https://")) {
+    return explicit;
   }
 
-  return (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(
-    /\/$/,
-    ""
-  );
+  return (vercelURL || explicit || "http://localhost:3000").replace(/\/$/, "");
 }
 
 const baseURL = resolveBaseURL();
