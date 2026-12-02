@@ -57,6 +57,14 @@ export default async function ProductDetailsPage({
             10
         ) / 10
       : product.today;
+  const divisions = Array.from(
+    new Set(product.markets.map((m) => m.division).filter(Boolean))
+  );
+  const marketSummary = product.markets.length
+    ? `${toBn(product.markets.length)}টি বাজারে আজকের দাম — সর্বনিম্ন ${formatTaka(min)} থেকে সর্বোচ্চ ${formatTaka(max)} টাকা${
+        divisions.length ? ` (${divisions.join(", ")} বিভাগ)` : ""
+      }।`
+    : "এই পণ্যের বাজারভিত্তিক তথ্য এই মুহূর্তে পাওয়া যাচ্ছে না।";
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
@@ -81,12 +89,15 @@ export default async function ProductDetailsPage({
             <div className="min-w-0">
               <h1 className="text-2xl font-bold">{product.nameBn}</h1>
               <p className="mt-0.5 text-sm text-base-content/60">
-                {product.categoryIcon} {product.categoryNameBn} — আজকের বাজারে সর্বনিম্ন{" "}
-                {formatTaka(min)} টাকা
+                {product.categoryIcon} {product.categoryNameBn} — {marketSummary}
               </p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
-                <span className="badge badge-outline badge-sm">{product.categoryNameBn}</span>
-                <span className="badge badge-outline badge-sm">{unitBn(product.unit)}</span>
+                <span className="badge badge-outline badge-sm">
+                  {product.categoryIcon} {product.categoryNameBn}
+                </span>
+                <span className="badge badge-outline badge-sm">
+                  একক: {unitBn(product.unit)}
+                </span>
                 {product.markets.length > 0 && (
                   <span className="badge badge-outline badge-sm">
                     {toBn(product.markets.length)} টি বাজার

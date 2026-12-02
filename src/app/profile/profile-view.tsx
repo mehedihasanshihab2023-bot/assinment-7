@@ -48,8 +48,8 @@ export default function ProfileView({ user }: { user: SessionUser }) {
               <p className="text-sm text-base-content/50">{user.email}</p>
             </div>
           </div>
-          <Link href="/profile/update" className="btn btn-outline btn-error btn-sm sm:btn-md">
-            ↪ সম্পাদন করুন
+          <Link href="/profile/update" className="btn btn-outline btn-primary btn-sm sm:btn-md">
+            ✏️ তথ্য আপডেট করুন
           </Link>
         </div>
       </div>

@@ -40,7 +40,7 @@ export default function UpdateView({ user }: { user: SessionUser }) {
     <div className="mx-auto max-w-2xl px-4 py-10">
       <h1 className="text-2xl font-bold">তথ্য আপডেট করুন</h1>
       <p className="mt-1 text-sm text-base-content/50">
-        আপনার নাম পরিবর্তন করে "তথ্য আপডেট" চাপুন।
+        আপনার নাম পরিবর্তন করে “তথ্য আপডেট করুন” চাপুন।
       </p>
 
       <div className="card mt-6 border border-base-300/70 bg-base-100 shadow-sm">
@@ -65,7 +65,7 @@ export default function UpdateView({ user }: { user: SessionUser }) {
               {saving ? (
                 <span className="loading loading-spinner loading-sm" />
               ) : (
-                "তথ্য আপডেট"
+                "তথ্য আপডেট করুন"
               )}
             </button>
           </form>
